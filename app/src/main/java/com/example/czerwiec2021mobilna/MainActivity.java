@@ -1,24 +1,54 @@
 package com.example.czerwiec2021mobilna;
 
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+
+    EditText editEmail, editPassword, editRepeatPassword;
+    Button btnSubmit;
+    TextView txtWelcome;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+
+        editEmail = findViewById(R.id.editEmail);
+        editPassword = findViewById(R.id.editPassword);
+        editRepeatPassword = findViewById(R.id.editRepeatPassword);
+        btnSubmit = findViewById(R.id.btnSubmit);
+        txtWelcome = findViewById(R.id.txtWelcome);
+
+
+        txtWelcome.setText("Jakub Milner");
+
+
+        btnSubmit.setOnClickListener(v -> {
+
+            String email = editEmail.getText().toString();
+            String password = editPassword.getText().toString();
+            String repeatPassword = editRepeatPassword.getText().toString();
+
+
+            if (!email.contains("@")) {
+                txtWelcome.setText("Nieprawidłowy adres e-mail");
+            }
+
+
+            else if (!password.equals(repeatPassword)) {
+                txtWelcome.setText("Hasła się różnią");
+            }
+
+
+            else {
+                txtWelcome.setText("Witaj " + email);
+            }
         });
     }
 }
